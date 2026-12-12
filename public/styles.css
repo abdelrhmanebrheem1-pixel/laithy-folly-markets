@@ -43,9 +43,9 @@ header.hd{background:var(--red);position:sticky;top:0;z-index:50;box-shadow:0 2p
 .hero{position:relative;margin:14px 0;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--red) 0%,var(--red-l) 60%,var(--gold) 140%);min-height:210px;box-shadow:var(--shadow)}
 .slide{display:none;position:relative;min-height:210px;align-items:center}
 .slide.on{display:flex}
-.slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,6,12,.82),rgba(60,6,12,.15))}
-[dir=rtl] .slide .shade{background:linear-gradient(270deg,rgba(60,6,12,.82),rgba(60,6,12,.15))}
+.slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:none}
+.slide .shade{position:absolute;inset:0;background:transparent!important;opacity:0;pointer-events:none}
+[dir=rtl] .slide .shade{background:transparent!important;opacity:0}
 .slide .txt{position:relative;padding:26px 22px;color:#fff;max-width:560px}
 .slide h1{margin:0 0 8px;font-size:clamp(22px,5.5vw,40px);line-height:1.25;font-weight:900}
 .slide p{margin:0 0 16px;font-size:clamp(13px,3.4vw,17px);opacity:.95}
