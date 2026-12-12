@@ -1,4 +1,4 @@
-/* أسواق الليثي والفولي — واجهة المتجر */
+/* أسواق الليثي وال فولي — واجهة المتجر */
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
@@ -290,7 +290,7 @@ function pageDone() {
 /* ---------- الفوتر والنافذة ---------- */
 function renderChrome() {
   const st = S.settings;
-  $('#storeName').textContent = st.store_name || 'أسواق الليثي والفولي';
+  $('#storeName').textContent = st.store_name || 'أسواق الليثي وال فولي';
   const ann = (st.announcements || '').split('|').map((s) => s.trim()).filter(Boolean);
   const tb = $('#topbar'); tb.style.display = ann.length ? '' : 'none';
   tb.innerHTML = `<div class="track">${[...ann, ...ann, ...ann].map((a) => `<span>${esc(a)}</span>`).join('')}</div>`;
