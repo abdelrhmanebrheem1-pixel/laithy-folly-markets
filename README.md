@@ -4,79 +4,41 @@
 
 **التقنيات:** Cloudflare Workers + Cloudflare D1 + HTML/CSS/JavaScript. لا يحتاج المشروع إلى Supabase أو Firebase أو Cloudflare R2.
 
-## محتويات المشروع
+## بنية المشروع
 
-```text
-src/worker.js          واجهة API والمصادقة ومعالجة الطلبات
-public/index.html      واجهة المتجر
-public/app.js          وظائف المتجر والسلة وإتمام الطلب
-public/styles.css      التصميم
-public/admin.html      لوحة الإدارة على /admin.html
-public/admin.js        وظائف لوحة الإدارة
-schema.sql             جداول D1 والإعدادات والأقسام الأولية
-wrangler.toml          إعداد Cloudflare Worker وربط D1 والملفات الثابتة
-.dev.vars.example     مثال لإعداد كلمة المرور محليًا
-```
+- `src/worker.js`: واجهة API والمصادقة ومعالجة الطلبات.
+- `public/`: واجهة المتجر وملفات CSS/JS ولوحة الإدارة.
+- `schema.sql`: جداول D1 والبيانات الأولية.
+- `wrangler.toml`: إعداد Worker وربط D1 والملفات الثابتة.
 
-## رفع المشروع إلى GitHub
+## النشر على Cloudflare
 
-1. أنشئ مستودعًا جديدًا باسم `laithy-folly-markets`.
-2. ارفع **محتويات هذا المجلد بالكامل** إلى جذر المستودع، بحيث يظهر `wrangler.toml` و`package.json` و`schema.sql` في الصفحة الرئيسية للمستودع، ولا تضعها داخل مجلد إضافي.
-3. لا ترفع ملف `.dev.vars` الحقيقي أو أي كلمة مرور أو أسرار إلى GitHub. ملف `.dev.vars.example` آمن كنموذج فقط.
+1. أنشئ قاعدة D1 باسم `laithy-folly-db` من **Workers & Pages → D1 SQL Database**.
+2. انسخ Database ID من صفحة القاعدة، ثم افتح `wrangler.toml` في GitHub واستبدل `REPLACE_WITH_YOUR_DATABASE_ID` بالـ ID الحقيقي واحفظ.
+3. من D1 → **Console** نفّذ محتوى ملف `schema.sql` كاملًا مرة واحدة.
+4. افتح **Workers & Pages → Create → Import a repository**، واختر مستودع `laithy-folly-markets`.
+5. إعدادات البناء:
+   - Root directory: `/` (جذر المستودع)
+   - Build command: اتركه فارغًا
+   - Deploy command: `npx wrangler deploy`
+   - إذا طلب تثبيت الاعتماديات: `npm install`
+6. بعد إنشاء Worker، افتح **Settings → Variables and Secrets** وأضف Secret باسم `ADMIN_PASSWORD`، واختر كلمة مرور قوية لا تقل عن 8 أحرف. لا تضع كلمة المرور في GitHub.
+7. أعد النشر إذا لم يتم تلقائيًا بعد إضافة السر.
 
-## إعداد Cloudflare والنشر
+## الروابط بعد النشر
 
-### 1) إنشاء قاعدة D1
+- المتجر: `https://اسم-worker.workers.dev/`
+- لوحة الإدارة: `https://اسم-worker.workers.dev/admin.html`
 
-من Cloudflare Dashboard افتح **Storage & databases → D1 SQL Database** وأنشئ قاعدة باسم:
+استبدل «اسم-worker» بالاسم الذي يظهر في Cloudflare.
 
-`laithy-folly-db`
+## بعد فتح لوحة الإدارة
 
-انسخ **Database ID** الذي يظهر بعد الإنشاء.
-
-### 2) ربط قاعدة البيانات بالمشروع
-
-افتح `wrangler.toml` في GitHub، واستبدل القيمة:
-
-`REPLACE_WITH_YOUR_DATABASE_ID`
-
-بـ Database ID الحقيقي، ثم احفظ التعديل.
-
-### 3) إنشاء الجداول والبيانات الأولية
-
-من صفحة قاعدة D1 افتح تبويب **Console**، والصق محتويات `schema.sql` كاملة ثم نفّذها مرة واحدة.
-
-### 4) نشر Worker وربط GitHub
-
-من Cloudflare Dashboard افتح **Workers & Pages → Create → Import a repository**، واختر مستودع GitHub.
-
-- اسم المشروع/Worker: `laithy-folly-markets`
-- Build command: اتركه فارغًا؛ لا توجد عملية بناء للواجهة.
-- Deploy command: `npx wrangler deploy`
-- تأكد أن إعدادات النشر تستخدم جذر المستودع.
-
-إذا طلب Cloudflare تثبيت الاعتماديات، استخدم `npm install`.
-
-### 5) إضافة كلمة مرور الإدارة
-
-من إعدادات Worker افتح **Settings → Variables and Secrets**، وأضف متغيرًا سريًا (Secret) باسم:
-
-`ADMIN_PASSWORD`
-
-اختر كلمة مرور قوية لا تقل عن 8 أحرف، ولا تضعها في ملفات GitHub. أعد النشر بعد إضافتها إذا طلب Cloudflare ذلك.
-
-### 6) فتح الموقع
-
-- المتجر: `https://YOUR-WORKER-NAME.workers.dev/`
-- لوحة الإدارة: `https://YOUR-WORKER-NAME.workers.dev/admin.html`
-
-استبدل `YOUR-WORKER-NAME` باسم Worker الفعلي الذي يظهر في Cloudflare.
-
-بعد تسجيل الدخول، افتح **الإعدادات** وأضف رقم الهاتف وواتساب والعنوان ومناطق التوصيل، ثم أضف المنتجات وارفع صورها من لوحة الإدارة.
+أدخل بيانات الدخول، ثم من الإعدادات أضف رقم الهاتف وواتساب والعنوان ورسوم التوصيل ومناطق الخدمة. أضف المنتجات والأقسام وصورها من لوحة الإدارة.
 
 ## التشغيل المحلي (اختياري)
 
-يتطلب Node.js حديثًا.
+يتطلب Node.js حديثًا:
 
 ```bash
 npm install
@@ -87,26 +49,14 @@ npx wrangler d1 execute laithy-folly-db --local --file=./schema.sql
 npm run dev
 ```
 
-لفحص صياغة ملفات JavaScript:
+لفحص صياغة JavaScript: `npm run check`.
 
-```bash
-npm run check
-```
+## ملاحظات مهمة
 
-## وظائف المشروع
-
-- المنتجات والأقسام والعروض والبانرات وإعدادات المتجر محفوظة في D1.
 - الصور تُضغط في المتصفح وتُخزّن في D1؛ لا يلزم R2.
-- وحدات بيع متعددة لكل منتج، مثل كيلو ونصف كيلو، مع خصم المخزون بمعامل الوحدة الأساسية.
-- السيرفر يعيد حساب الأسعار ورسوم التوصيل ولا يعتمد على إجمالي يرسله المتصفح.
-- جلسة الإدارة تستخدم Cookie من نوع HttpOnly وSecure وSameSite=Strict.
-- مسارات الإدارة محمية بالتحقق من الجلسة على السيرفر.
-- الخريطة تستخدم Leaflet وOpenStreetMap، وتتطلب اتصالًا بالإنترنت.
+- السيرفر يعيد حساب الأسعار ورسوم التوصيل ويتحقق من المخزون قبل قبول الطلب.
+- جلسة الإدارة محمية بملف Cookie من نوع HttpOnly وSecure وSameSite=Strict.
+- الخريطة تستخدم Leaflet وOpenStreetMap وتتطلب اتصالًا بالإنترنت.
 - وسيلة الدفع الحالية: الدفع عند الاستلام.
-
-## ملاحظات قبل استقبال طلبات حقيقية
-
-- اختبر تسجيل الدخول، وإضافة منتج، ورفع صورة، وإنشاء طلب، وإلغاء طلب من هاتف فعلي بعد النشر.
-- تأكد من إدخال رقم الهاتف وواتساب والعنوان ورسوم التوصيل ومناطق الخدمة.
-- الصور محفوظة داخل D1؛ راقب حجم قاعدة البيانات إذا كان عدد الصور كبيرًا.
-- هذا الأرشيف لا يحتوي على Database ID الخاص بحسابك ولا كلمة مرور الإدارة؛ يجب ضبطهما في Cloudflare قبل النشر.
+- اختبر تسجيل الدخول والمنتجات ورفع الصور والطلب والإلغاء من هاتف فعلي قبل استقبال طلبات حقيقية.
+- لا يحتوي المستودع على Database ID الخاص بحسابك أو كلمة مرور الإدارة؛ يجب ضبطهما في Cloudflare.

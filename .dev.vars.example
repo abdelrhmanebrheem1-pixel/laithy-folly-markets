@@ -1,0 +1,2 @@
+# Local development only. Never commit the real .dev.vars file.
+ADMIN_PASSWORD=change-this-to-a-strong-password
