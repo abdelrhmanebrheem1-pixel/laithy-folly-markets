@@ -1,4 +1,4 @@
-/* لوحة إدارة أسواق الليثي والفولي */
+/* لوحة إدارة أسواق الليثي وال فولي */
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const root = $('#root');
@@ -20,7 +20,7 @@ const guard = (fn) => async (...a) => { try { return await fn(...a); } catch (e)
 /* ---------- الدخول ---------- */
 function showLogin() {
   clearInterval(pollTimer);
-  root.innerHTML = `<form class="login" id="lf"><h1>لوحة الإدارة</h1><p style="color:#7a6e6e;font-weight:700;margin:0 0 16px">أسواق الليثي والفولي</p>
+  root.innerHTML = `<form class="login" id="lf"><h1>لوحة الإدارة</h1><p style="color:#7a6e6e;font-weight:700;margin:0 0 16px">أسواق الليثي وال فولي</p>
   <div class="f"><input type="password" id="pw" placeholder="كلمة المرور" autocomplete="current-password" required></div>
   <button class="btn" style="width:100%" id="lb">دخول</button><p id="le" style="color:#a00;font-weight:700"></p></form>`;
   $('#lf').onsubmit = async (e) => {
