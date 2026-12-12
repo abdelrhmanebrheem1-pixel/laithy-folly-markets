@@ -14,7 +14,7 @@ binding = "DB"
 database_name = "laithy-folly-db"
 # بعد تنفيذ: npx wrangler d1 create laithy-folly-db
 # ضع الـ database_id الذي يظهر لك هنا
-database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+database_id = "d5e9825d-cc4e-44c5-95fe-32a7844e8fc0"
 
 # كلمة مرور الإدارة لا توضع هنا. تُضاف كـ Secret:
 #   npx wrangler secret put ADMIN_PASSWORD
