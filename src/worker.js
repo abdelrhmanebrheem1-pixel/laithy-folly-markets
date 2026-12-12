@@ -1,4 +1,4 @@
-// أسواق الليثي والفولي | AL LAITHY & EL FOLY MARKETS
+// أسواق الليثي وال فولي | AL LAITHY & EL FOLY MARKETS
 // Cloudflare Worker + D1 — API المتجر ولوحة الإدارة
 
 const SESSION_TTL = 60 * 60 * 24 * 7; // 7 أيام
