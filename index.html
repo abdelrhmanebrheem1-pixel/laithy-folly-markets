@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8E1B26">
+<title>أسواق الليثي والفولي | AL LAITHY &amp; EL FOLY MARKETS</title>
+<meta name="description" content="خضار وفاكهة طازجة تصلك لباب البيت - أسواق الليثي والفولي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="topbar" class="topbar"></div>
+<header class="hd"><div class="container row">
+  <a href="#/" class="logo"><span class="mark">ل</span><span class="nm"><b id="storeName">أسواق الليثي والفولي</b><small>AL LAITHY &amp; EL FOLY MARKETS</small></span></a>
+  <form class="search" id="searchForm" autocomplete="off">
+    <input id="q" type="search" placeholder="ابحث عن خضار أو فاكهة..." enterkeyhint="search">
+    <button type="submit" aria-label="بحث">🔍</button>
+  </form>
+  <a href="#/cart" class="cart-btn" aria-label="السلة">🛒<span class="badge" id="cartBadge" data-n="0"></span></a>
+</div></header>
+
+<main id="app" class="container"><div class="sk" style="margin-top:14px;min-height:230px"></div></main>
+<div id="footer"></div>
+
+<nav class="bn">
+  <a href="#/" data-r="home"><span class="i">🏠</span>الرئيسية</a>
+  <a href="#/cats" data-r="cats"><span class="i">🧺</span>الأقسام</a>
+  <a href="#/cart" class="mid" data-r="cart"><span class="i">🛒<span class="badge" id="cartBadge2" data-n="0"></span></span>السلة</a>
+  <a href="#/c/offers" data-r="offers"><span class="i">🏷️</span>العروض</a>
+  <a href="#/c/all" data-r="all"><span class="i">🥬</span>كل المنتجات</a>
+</nav>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

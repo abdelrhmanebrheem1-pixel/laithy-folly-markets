@@ -1,0 +1,16 @@
+{
+  "name": "laithy-folly-markets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "متجر أسواق الليثي والفولي للخضار والفاكهة - Cloudflare Workers + D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute laithy-folly-db --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute laithy-folly-db --remote --file=./schema.sql",
+    "check": "node --check src/worker.js && node --check public/app.js && node --check public/admin.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
