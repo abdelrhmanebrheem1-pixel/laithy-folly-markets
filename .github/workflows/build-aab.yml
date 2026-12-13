@@ -34,7 +34,6 @@ jobs:
           test -n "$KEY_B64" || (echo 'Missing UPLOAD_KEYSTORE_BASE64 secret' && exit 1)
           test -n "$STORE_SECRET" || (echo 'Missing UPLOAD_KEYSTORE_PASSWORD secret' && exit 1)
           echo "$KEY_B64" | tr -d '\r\n ' | base64 -d > upload-key.jks
-          # Accept either the raw password or the complete SIGNING-PRIVATE.txt contents.
           STORE_PASS="$(printf '%s\n' "$STORE_SECRET" | sed -n 's/^Keystore password:[[:space:]]*//p' | head -n 1)"
           if [ -z "$STORE_PASS" ]; then
             STORE_PASS="$(printf '%s' "$STORE_SECRET" | tr -d '\r\n')"
@@ -49,10 +48,12 @@ jobs:
       - name: Build release bundle
         run: gradle :app:bundleRelease
       - name: Verify bundle signature
-        run: jarsigner -verify -verbose -certs app/build/outputs/bundle/release/app-release.aab
+        run: |
+          jarsigner -verify -verbose -certs app/build/outputs/bundle/release/app-release.aab
+          keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
-          name: LAITHY-FOLLY-1.0.0-signed-AAB
+          name: LAITHY-FOLLY-1.0.1-signed-AAB
           path: app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
