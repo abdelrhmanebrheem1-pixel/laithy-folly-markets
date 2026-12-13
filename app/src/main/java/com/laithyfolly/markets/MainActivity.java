@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
         } else {
             web.loadUrl(HOME_URL);
         }
-        requestLocationIfNeeded();
+        // Request location only when a site feature actually needs it.
     }
 
     private boolean isStoreUrl(Uri uri) {
