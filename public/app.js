@@ -298,7 +298,7 @@ function renderChrome() {
   $('#footer').innerHTML = `<footer class="ft"><div class="container"><div class="cols">
     <div><h4>${esc(st.store_name)} | ${esc(st.store_name_en)}</h4><p>${esc(st.about_text)}</p></div>
     <div><h4>تواصل معنا</h4>${st.phone ? `<a href="tel:${esc(st.phone)}">📞 ${esc(st.phone)}</a>` : ''}${wa ? `<a target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 واتساب</a>` : ''}${st.address ? `<p>📍 ${esc(st.address)}</p>` : ''}${st.facebook ? `<a target="_blank" rel="noopener" href="${esc(st.facebook)}">فيسبوك</a>` : ''}${st.instagram ? `<a target="_blank" rel="noopener" href="${esc(st.instagram)}">انستجرام</a>` : ''}</div>
-    <div><h4>روابط سريعة</h4><a href="#/">الرئيسية</a><a href="#/cats">الأقسام</a><a href="#/c/offers">العروض</a><a href="#/cart">السلة</a></div></div>
+    <div><h4>روابط سريعة</h4><a href="#/">الرئيسية</a><a href="#/cats">الأقسام</a><a href="#/c/offers">العروض</a><a href="#/cart">السلة</a><a href="/privacy.html">سياسة الخصوصية</a></div></div>
     <div class="copy">© ${new Date().getFullYear()} ${esc(st.store_name)} — جميع الحقوق محفوظة</div></div></footer>`;
   document.title = `${st.store_name || ''} | ${st.store_name_en || ''}`;
 }
