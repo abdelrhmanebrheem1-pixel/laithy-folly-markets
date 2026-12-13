@@ -1,0 +1,1 @@
+Trigger Android App Bundle build workflow. Signing secrets are read from GitHub Actions secrets only.
