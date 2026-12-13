@@ -28,15 +28,24 @@ jobs:
       - name: Prepare upload key
         env:
           KEY_B64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
-          STORE_PASS: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          STORE_SECRET: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
         run: |
+          set -e
           test -n "$KEY_B64" || (echo 'Missing UPLOAD_KEYSTORE_BASE64 secret' && exit 1)
-          test -n "$STORE_PASS" || (echo 'Missing UPLOAD_KEYSTORE_PASSWORD secret' && exit 1)
-          echo "$KEY_B64" | base64 -d > upload-key.jks
-          echo "UPLOAD_KEYSTORE_FILE=$PWD/upload-key.jks" >> $GITHUB_ENV
-          echo "UPLOAD_KEYSTORE_PASSWORD=$STORE_PASS" >> $GITHUB_ENV
-          echo "UPLOAD_KEY_PASSWORD=$STORE_PASS" >> $GITHUB_ENV
-          echo "UPLOAD_KEY_ALIAS=laithy_upload" >> $GITHUB_ENV
+          test -n "$STORE_SECRET" || (echo 'Missing UPLOAD_KEYSTORE_PASSWORD secret' && exit 1)
+          echo "$KEY_B64" | tr -d '\r\n ' | base64 -d > upload-key.jks
+          # Accept either the raw password or the complete SIGNING-PRIVATE.txt contents.
+          STORE_PASS="$(printf '%s\n' "$STORE_SECRET" | sed -n 's/^Keystore password:[[:space:]]*//p' | head -n 1)"
+          if [ -z "$STORE_PASS" ]; then
+            STORE_PASS="$(printf '%s' "$STORE_SECRET" | tr -d '\r\n')"
+          fi
+          test -n "$STORE_PASS" || (echo 'Could not read keystore password from secret' && exit 1)
+          {
+            echo "UPLOAD_KEYSTORE_FILE=$PWD/upload-key.jks"
+            echo "UPLOAD_KEY_ALIAS=laithy_upload"
+            echo "UPLOAD_KEYSTORE_PASSWORD=$STORE_PASS"
+            echo "UPLOAD_KEY_PASSWORD=$STORE_PASS"
+          } >> "$GITHUB_ENV"
       - name: Build release bundle
         run: gradle :app:bundleRelease
       - name: Verify bundle signature
